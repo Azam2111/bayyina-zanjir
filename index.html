@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bayyina — «Zanjir» uslubi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Mulish:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ead9; --paper2:#efe3cd; --paper3:#fbf6ec; --ink:#241a10;
+  --brown:#6e4a29; --brown2:#8a6038; --brown-d:#3c2614;
+  --gold:#c2913f; --gold-soft:#e7cf9a; --gold-d:#a8762a; --line:#d8c4a0;
+  --c-muf:#b5642f; --c-qav:#7d7a35; --c-ist:#2f7d73; --c-qir:#9a4a6b; --c-kit:#5a5fa0; --c-muh:#a8762a;
+  --shadow:0 18px 50px rgba(74,41,18,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Mulish',system-ui,sans-serif;color:var(--ink);overflow-x:hidden;
+  background-color:var(--paper);line-height:1.5;
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(255,255,255,.55), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%236e4a29' stroke-opacity='0.05' stroke-width='1.1'%3E%3Crect x='14' y='14' width='44' height='44'/%3E%3Crect x='14' y='14' width='44' height='44' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment:fixed;
+}
+.arabic,.ar{font-family:'Amiri',serif;direction:rtl}
+
+/* ===== PROGRESS + BRAND BAR ===== */
+.progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:90;
+  background:linear-gradient(90deg,var(--gold-soft),var(--gold),var(--brown));box-shadow:0 1px 6px rgba(160,120,40,.4)}
+.topbrand{position:fixed;top:0;left:0;right:0;height:52px;z-index:80;display:flex;align-items:center;
+  justify-content:space-between;padding:0 18px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(243,234,217,.92),rgba(243,234,217,0));backdrop-filter:blur(3px)}
+.topbrand .b{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.2em;font-size:12px;color:var(--brown2);text-transform:uppercase}
+.topbrand .b i{font-family:'Amiri',serif;font-style:normal;color:#fff;font-size:18px;width:30px;height:30px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--brown),var(--brown-d));box-shadow:0 5px 14px rgba(60,38,20,.3)}
+.topbrand .pct{font-variant-numeric:tabular-nums;font-weight:800;font-size:12px;color:var(--brown2);letter-spacing:.05em}
+
+/* ===== SECTION SHELL ===== */
+section{position:relative;padding:78px 22px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.wrap{width:100%;max-width:560px;margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--brown2);font-weight:800;
+  display:inline-flex;align-items:center;gap:9px;justify-content:center}
+.kicker::before,.kicker::after{content:"";width:24px;height:2px;background:var(--gold)}
+h1{font-family:'Fraunces',serif;font-weight:900;line-height:1.03;letter-spacing:-.02em;font-size:clamp(40px,12vw,66px)}
+h2{font-family:'Fraunces',serif;font-weight:900;line-height:1.08;letter-spacing:-.01em;font-size:clamp(28px,7.5vw,42px)}
+h3{font-family:'Fraunces',serif;font-weight:600}
+.lead{font-size:clamp(16px,4.4vw,19px);line-height:1.6;color:#4a3a26;font-weight:500;max-width:42ch;margin-left:auto;margin-right:auto}
+.note{font-size:14px;color:#7a6646;font-weight:600}
+b,strong{color:var(--brown-d);font-weight:800}
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.09s}.reveal.d2{transition-delay:.18s}.reveal.d3{transition-delay:.27s}
+.reveal.d4{transition-delay:.36s}.reveal.d5{transition-delay:.45s}
+.zoom{opacity:0;transform:scale(.86);transition:opacity .8s ease,transform .8s cubic-bezier(.2,1.5,.4,1)}
+.zoom.in{opacity:1;transform:none}
+
+/* ===== HERO ===== */
+.hero{min-height:100svh;justify-content:center;padding-top:90px}
+.seal{width:92px;height:92px;border-radius:26px;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--brown),var(--brown-d));box-shadow:0 18px 46px rgba(60,38,20,.36);position:relative;
+  animation:floaty 5s ease-in-out infinite}
+.seal::after{content:"";position:absolute;inset:7px;border-radius:20px;border:1.5px solid rgba(231,207,154,.45)}
+.seal span{font-family:'Amiri',serif;color:var(--gold-soft);font-size:48px;line-height:1}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.brandline{letter-spacing:.42em;font-weight:800;color:var(--brown2);font-size:12px;text-transform:uppercase}
+.ar-title{font-family:'Amiri',serif;color:var(--gold);font-size:clamp(30px,9vw,52px);direction:rtl;margin:16px 0 4px}
+.hero h1{margin:4px 0 16px}
+.scrollcue{margin-top:38px;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--brown2);font-weight:700;font-size:13px;letter-spacing:.05em;animation:bob 1.8s ease-in-out infinite}
+.scrollcue .m{width:26px;height:42px;border:2px solid var(--brown2);border-radius:14px;position:relative}
+.scrollcue .m::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;border-radius:3px;background:var(--brown2);transform:translateX(-50%);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;top:7px}40%{opacity:1}100%{opacity:0;top:20px}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ===== CARDS ===== */
+.cards{display:grid;gap:14px;margin-top:30px;width:100%}
+.card{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:20px;padding:22px 20px;
+  box-shadow:0 10px 26px rgba(90,60,30,.09);text-align:left;backdrop-filter:blur(2px)}
+.card .em{font-size:30px;display:block;margin-bottom:10px}
+.card h3{font-size:19px;margin-bottom:6px;color:var(--ink)}
+.card p{font-size:14.5px;color:#5a4830;line-height:1.55}
+
+/* ===== VERTICAL CHAIN ===== */
+.chain{position:relative;margin:34px auto 0;width:100%;max-width:340px;padding-left:14px}
+.chain::before{content:"";position:absolute;left:46px;top:18px;bottom:18px;width:4px;border-radius:4px;
+  background:repeating-linear-gradient(180deg,var(--line) 0 9px,transparent 9px 16px)}
+.chain .fill{position:absolute;left:46px;top:18px;width:4px;border-radius:4px;height:0;
+  background:linear-gradient(180deg,var(--gold),var(--brown));transition:height 1.1s ease;box-shadow:0 0 10px rgba(194,145,63,.5)}
+.glink{position:relative;display:flex;align-items:center;gap:18px;padding:11px 0;z-index:2}
+.medal{flex:none;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(120% 120% at 30% 25%,#fff,var(--paper2));border:2.5px solid var(--line);
+  box-shadow:0 8px 20px rgba(90,60,30,.16);position:relative}
+.medal b{font-family:'Amiri',serif;font-size:30px;line-height:1}
+.glink .t{text-align:left}
+.glink .t .nm{font-weight:800;font-size:17px;color:var(--ink)}
+.glink .t small{display:block;color:#86714e;font-weight:600;font-size:12.5px}
+.glink .num{position:absolute;left:42px;top:6px;width:22px;height:22px;border-radius:50%;background:var(--brown);color:#fff;
+  font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 3px 8px rgba(60,38,20,.3)}
+
+/* ===== STEP / BO'G'IN BLOCK ===== */
+.bogin{padding-top:64px;padding-bottom:64px}
+.disc{width:128px;height:128px;border-radius:50%;margin:0 auto 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;position:relative;box-shadow:0 22px 50px rgba(60,38,20,.3)}
+.disc::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.5)}
+.disc .ar{font-family:'Amiri',serif;font-size:34px;line-height:1;direction:rtl}
+.disc .ic{font-size:26px;margin-top:3px}
+.step-no{font-family:'Fraunces',serif;font-weight:900;font-size:15px;color:var(--brown2);letter-spacing:.04em;margin-bottom:4px}
+.feat{list-style:none;margin:20px auto 0;max-width:38ch;display:flex;flex-direction:column;gap:11px;text-align:left}
+.feat li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#4a3a26;font-weight:500}
+.feat li i{flex:none;width:25px;height:25px;border-radius:50%;background:var(--gold-soft);color:var(--brown);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:13px;margin-top:1px}
+.mini-chain{display:flex;gap:6px;justify-content:center;margin-top:24px}
+.mini-chain span{width:30px;height:6px;border-radius:4px;background:var(--line);transition:.5s}
+.mini-chain span.on{background:var(--gold)}
+
+/* ===== PHONE MOCKUP ===== */
+.phone{width:min(300px,82vw);margin:30px auto 0;border-radius:42px;padding:11px;
+  background:linear-gradient(165deg,#2b1d12,#0f0a06);box-shadow:0 30px 70px rgba(40,24,10,.45),0 0 0 2px rgba(231,207,154,.15);position:relative}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:88px;height:6px;border-radius:6px;background:#000;opacity:.55;z-index:5}
+.screen{border-radius:32px;overflow:hidden;background:var(--paper3);aspect-ratio:9/18.6;display:flex;flex-direction:column;position:relative}
+.scr-top{flex:none;padding:26px 16px 12px;color:#fff;display:flex;align-items:center;gap:10px}
+.scr-top .tt{font-weight:800;font-size:14px}
+.scr-top .tt small{display:block;font-weight:600;font-size:11px;opacity:.85}
+.scr-top .ar{font-family:'Amiri',serif;font-size:18px;margin-left:auto}
+.scr-body{flex:1;padding:14px;overflow:hidden;display:flex;flex-direction:column;gap:9px}
+
+/* vocab cards */
+.vcard{background:#fff;border:1px solid #eadfc6;border-left:5px solid var(--gold);border-radius:12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 10px rgba(90,60,30,.06)}
+.vcard.verb{border-left-color:var(--ink)}
+.vcard .uz{font-weight:800;font-size:14px;color:var(--brown-d)}
+.vcard .uz small{display:block;font-weight:600;font-size:10.5px;color:#a08a64}
+.vcard .arr{font-family:'Amiri',serif;font-size:21px;color:var(--ink);direction:rtl}
+
+/* quiz */
+.qbar{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#8a6038}
+.qbar .track{flex:1;height:6px;border-radius:6px;background:#e7dcc4;overflow:hidden}
+.qbar .track i{display:block;height:100%;width:46%;background:linear-gradient(90deg,var(--gold),var(--brown));border-radius:6px}
+.qprompt{background:#fff;border:1px solid #eadfc6;border-radius:14px;padding:14px 10px;text-align:center;box-shadow:0 5px 12px rgba(90,60,30,.07)}
+.qprompt .ar{font-family:'Amiri',serif;font-size:32px;color:var(--ink);direction:rtl}
+.qprompt small{display:block;font-size:10px;color:#a08a64;font-weight:700;margin-top:3px;letter-spacing:.06em}
+.opt{background:#fff;border:1.5px solid #e7dcc4;border-radius:12px;padding:10px 12px;font-weight:700;font-size:13.5px;color:#4a3a26;display:flex;align-items:center;gap:9px}
+.opt .k{flex:none;width:20px;height:20px;border-radius:6px;background:#f0e7d4;color:#8a6038;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.opt.ok{border-color:#3f9d6b;background:#edfaf1;color:#1f6a43}
+.opt.ok .k{background:#3f9d6b;color:#fff}
+.opt.ok .tick{margin-left:auto;color:#3f9d6b;font-weight:900}
+
+/* video player */
+.vplayer{background:#1a120b;border-radius:14px;overflow:hidden;box-shadow:0 8px 18px rgba(40,24,10,.3)}
+.vthumb{aspect-ratio:16/10;background:linear-gradient(150deg,var(--c-qav),#4d4a1c);display:flex;align-items:center;justify-content:center;position:relative}
+.vthumb .ar{font-family:'Amiri',serif;color:rgba(255,255,255,.92);font-size:24px;direction:rtl;position:absolute;top:12px;right:14px}
+.vthumb .play{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.vthumb .play::after{content:"";border-left:18px solid var(--c-qav);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vthumb .ring{position:absolute;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.6);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.vctrl{padding:9px 11px;background:#241a10;display:flex;align-items:center;gap:9px}
+.vctrl .pb{flex:1;height:5px;border-radius:5px;background:#473722;overflow:hidden}
+.vctrl .pb i{display:block;height:100%;width:38%;background:var(--gold)}
+.vctrl small{color:#cbb894;font-size:10px;font-weight:700}
+.vtitle{padding:11px;background:#fff;border:1px solid #eadfc6;border-top:none;border-radius:0 0 14px 14px}
+.vtitle .tx{font-weight:800;font-size:13px;color:var(--brown-d)}
+.vtitle .tx small{display:block;font-weight:600;font-size:11px;color:#a08a64}
+
+/* audio / istima */
+.audio{background:#fff;border:1px solid #eadfc6;border-radius:14px;padding:16px 14px;box-shadow:0 5px 12px rgba(90,60,30,.07);text-align:center}
+.audio .pl{width:58px;height:58px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(160deg,var(--c-ist),#1d5751);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px rgba(31,87,81,.35)}
+.audio .pl::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.wave{display:flex;align-items:center;justify-content:center;gap:3px;height:34px;margin-bottom:8px}
+.wave span{width:4px;border-radius:3px;background:var(--c-ist);opacity:.85;animation:eq 1s ease-in-out infinite}
+.wave span:nth-child(2n){animation-delay:.2s}.wave span:nth-child(3n){animation-delay:.4s}.wave span:nth-child(4n){animation-delay:.15s}.wave span:nth-child(5n){animation-delay:.3s}
+@keyframes eq{0%,100%{height:9px}50%{height:30px}}
+.audio .cap{font-family:'Amiri',serif;font-size:19px;color:var(--ink);direction:rtl}
+.audio .capuz{font-size:11px;color:#a08a64;font-weight:600;margin-top:3px}
+
+/* reading / qiroat */
+.book{background:#fffdf7;border:1px solid #eadfc6;border-radius:14px;padding:16px 14px;box-shadow:0 6px 14px rgba(90,60,30,.08);direction:rtl;text-align:right}
+.book .pg{font-size:9px;color:#a08a64;font-weight:700;direction:ltr;text-align:left;margin-bottom:8px;letter-spacing:.05em}
+.book p{font-family:'Amiri',serif;font-size:17px;line-height:2.05;color:#33271a}
+.book .hl{background:linear-gradient(180deg,transparent 58%,var(--gold-soft) 58%)}
+
+/* writing / kitoba */
+.write{background:#fff;border:1px solid #eadfc6;border-radius:14px;padding:14px;box-shadow:0 5px 12px rgba(90,60,30,.07)}
+.write .lbl{font-size:11px;color:#8a6038;font-weight:800;margin-bottom:8px}
+.write .field{border:1.5px dashed #d8c4a0;border-radius:10px;padding:12px;min-height:54px;direction:rtl;text-align:right;font-family:'Amiri',serif;font-size:20px;color:var(--ink);position:relative}
+.write .field .cur{display:inline-block;width:2px;height:22px;background:var(--c-kit);vertical-align:-4px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.write .send{margin-top:10px;background:linear-gradient(160deg,var(--c-kit),#393d77);color:#fff;border-radius:10px;text-align:center;padding:9px;font-weight:800;font-size:13px}
+
+/* result screen */
+.result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;
+  background:radial-gradient(120% 80% at 50% 0%,#edfaf1,var(--paper3))}
+.result .ringp{width:118px;height:118px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;
+  background:conic-gradient(#3f9d6b 0 86%,#e2dcc8 86% 100%)}
+.result .ringp::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+.result .ringp .v{position:relative;font-family:'Fraunces',serif;font-weight:900;font-size:30px;color:#1f6a43}
+.result .ringp .v small{display:block;font-size:10px;color:#8a6038;font-weight:700;font-family:'Mulish'}
+.result h3{font-size:20px;color:#1f6a43}
+.result .unlock{margin-top:6px;background:#fff;border:1px solid #cbe7d4;border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:800;color:#1f6a43;display:flex;align-items:center;gap:7px}
+
+/* certificate */
+.cert{background:linear-gradient(160deg,#fffdf7,#f6ecd6);border:2px solid var(--gold-soft);border-radius:16px;padding:20px 16px;text-align:center;
+  box-shadow:0 10px 26px rgba(90,60,30,.14);position:relative}
+.cert::after{content:"";position:absolute;inset:7px;border:1px solid var(--line);border-radius:11px;pointer-events:none}
+.cert .ar{font-family:'Amiri',serif;color:var(--gold-d);font-size:22px;direction:rtl}
+.cert .nm{font-family:'Fraunces',serif;font-weight:900;font-size:19px;color:var(--brown-d);margin:8px 0 3px}
+.cert .lv{font-weight:800;font-size:13px;color:var(--brown2)}
+.cert .ribbon{width:46px;height:46px;border-radius:50%;margin:10px auto 0;background:linear-gradient(160deg,var(--gold),var(--brown));display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;box-shadow:0 6px 16px rgba(160,120,40,.4)}
+
+/* telegram bot chat */
+.chat{flex:1;background:#e9ddc6;padding:14px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.bub{max-width:82%;padding:9px 12px;border-radius:14px;font-size:12.5px;font-weight:600;line-height:1.45;box-shadow:0 2px 6px rgba(90,60,30,.1)}
+.bub.bot{align-self:flex-start;background:#fff;color:#3a2c1c;border-bottom-left-radius:4px}
+.bub.me{align-self:flex-end;background:linear-gradient(160deg,var(--brown2),var(--brown));color:#fff;border-bottom-right-radius:4px}
+.bub .ar{font-family:'Amiri',serif;font-size:16px;direction:rtl}
+
+/* ===== LEVELS LADDER ===== */
+.levels{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-top:34px;flex-wrap:wrap}
+.lvl{display:flex;flex-direction:column;align-items:center;gap:9px}
+.lvl .bar{width:54px;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,var(--gold),var(--brown));display:flex;align-items:flex-start;justify-content:center;color:#fff;font-family:'Fraunces',serif;font-weight:900;padding-top:9px;font-size:17px;box-shadow:0 12px 24px rgba(90,60,30,.2);transition:height 1s cubic-bezier(.2,.8,.2,1),opacity .6s;height:0;opacity:0}
+.lvl.in .bar{opacity:1}
+.lvl small{font-weight:700;color:#6a5638;font-size:11px}
+
+/* ===== CLOSING ===== */
+.closing{min-height:84svh;justify-content:center;background:linear-gradient(180deg,transparent,rgba(231,207,154,.22))}
+.qmark{font-family:'Fraunces',serif;font-size:96px;color:var(--gold-soft);line-height:.6}
+.divider{width:54px;height:3px;background:var(--gold);border-radius:3px;margin:30px auto}
+footer{padding:34px 22px 46px;text-align:center;color:#9a8460;font-size:12px;font-weight:600}
+
+@media(min-width:760px){
+  .cards.two{grid-template-columns:1fr 1fr}
+  .cards.three{grid-template-columns:1fr 1fr 1fr}
+  section{padding:90px 22px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div class="topbrand">
+  <div class="b"><i>ﺏ</i> Bayyina</div>
+  <div class="pct" id="pct">0%</div>
+</div>
+
+<!-- 1 HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="seal reveal"><span>ﺏ</span></div>
+    <div class="brandline reveal d1">Bayyina ta'lim tizimi</div>
+    <div class="ar-title reveal d2">السِّلْسِلَة</div>
+    <h1 class="reveal d2">«Zanjir»<br>uslubi</h1>
+    <p class="lead reveal d3">Arab tilini bo'g'inma-bo'g'in, mustahkam va izchil o'rgatadigan ta'lim usuli.</p>
+    <div class="scrollcue reveal d4"><div class="m"></div>Pastga suring</div>
+  </div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Tanish holat</div>
+    <h2 class="reveal d1" style="margin-top:14px">Ko'pchilik boshlaydi-yu,<br>tashlab ketadi</h2>
+    <p class="lead reveal d2" style="margin-top:14px">Sababi — bilim tartibsiz beriladi. Bir kun grammatika, bir kun so'z, bir kun matn… Poydevor bo'sh qoladi.</p>
+    <div class="cards three">
+      <div class="card reveal d1"><span class="em">🧩</span><h3>Tartibsiz</h3><p>Nimadan boshlash, keyin nima qilishni bilmaysiz.</p></div>
+      <div class="card reveal d2"><span class="em">🌫️</span><h3>Natija ko'rinmaydi</h3><p>«Qancha o'rgandim?» degan savolga javob yo'q.</p></div>
+      <div class="card reveal d3"><span class="em">😮‍💨</span><h3>Ishtiyoq so'nadi</h3><p>Aniq yo'l bo'lmagach, motivatsiya tez yo'qoladi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 IDEA -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Yechim</div>
+    <h2 class="reveal d1" style="margin-top:14px">Agar o'rganish —<br><span style="color:var(--brown)">zanjir</span> bo'lsa-chi?</h2>
+    <p class="lead reveal d2" style="margin-top:16px">Har bir bo'g'in keyingisini ushlab turadi. Bir bo'g'inni mustahkam o'zlashtirmaguningizcha — keyingisi <b>ochilmaydi</b>. Shu sabab bilimda bo'shliq qolmaydi.</p>
+    <div class="zoom" style="font-size:72px;margin-top:24px">⛓️</div>
+  </div>
+</section>
+
+<!-- 4 CHAIN OVERVIEW -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Zanjirning bo'g'inlari</div>
+    <h2 class="reveal d1" style="margin-top:14px">Bitta darsning<br>5 bo'g'ini</h2>
+    <p class="note reveal d2" style="margin-top:12px">Har birini o'tib, mustahkamlab, keyingisiga o'tasiz.</p>
+    <div class="chain" id="chain">
+      <div class="fill" id="chainfill"></div>
+      <div class="glink reveal d1"><span class="num">1</span><div class="medal" style="border-color:var(--c-muf)"><b style="color:var(--c-muf)">مُ</b></div><div class="t"><span class="nm">Mufradot</span><small>So'z boyligi</small></div></div>
+      <div class="glink reveal d2"><span class="num">2</span><div class="medal" style="border-color:var(--c-qav)"><b style="color:var(--c-qav)">قَ</b></div><div class="t"><span class="nm">Qovaid</span><small>Grammatika</small></div></div>
+      <div class="glink reveal d3"><span class="num">3</span><div class="medal" style="border-color:var(--c-ist)"><b style="color:var(--c-ist)">اِ</b></div><div class="t"><span class="nm">Istima</span><small>Tinglash</small></div></div>
+      <div class="glink reveal d4"><span class="num">4</span><div class="medal" style="border-color:var(--c-qir)"><b style="color:var(--c-qir)">قِ</b></div><div class="t"><span class="nm">Qiroat</span><small>O'qish</small></div></div>
+      <div class="glink reveal d5"><span class="num">5</span><div class="medal" style="border-color:var(--c-kit)"><b style="color:var(--c-kit)">كِ</b></div><div class="t"><span class="nm">Kitoba</span><small>Yozish</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 MUFRADOT -->
+<section class="bogin">
+  <div class="wrap">
+    <div class="disc zoom" style="background:linear-gradient(160deg,var(--c-muf),#7e3d18)"><div class="ar">مُفْرَدَات</div><div class="ic">📖</div></div>
+    <div class="step-no reveal">1-bo'g'in</div>
+    <h2 class="reveal d1">Mufradot</h2>
+    <p class="lead reveal d2">So'z boyligi — tilning g'ishtlari. Bu yerda yangi so'zlarni o'rganasiz.</p>
+    <div class="phone reveal d2">
+      <div class="screen">
+        <div class="scr-top" style="background:linear-gradient(160deg,var(--c-muf),#7e3d18)"><div class="tt">Mufradot<small>1-dars · Tanishuv</small></div><div class="ar">مُفْرَدَات</div></div>
+        <div class="scr-body">
+          <div class="vcard"><div class="uz">Kitob<small>ot</small></div><div class="arr">كِتَابٌ</div></div>
+          <div class="vcard"><div class="uz">Qalam<small>ot</small></div><div class="arr">قَلَمٌ</div></div>
+          <div class="vcard verb"><div class="uz">Yozdi<small>fe'l</small></div><div class="arr">كَتَبَ</div></div>
+          <div class="vcard"><div class="uz">Eshik<small>ot</small></div><div class="arr">بَابٌ</div></div>
+          <div class="vcard"><div class="uz">O'qidi<small>fe'l</small></div><div class="arr">قَرَأَ</div></div>
+        </div>
+      </div>
+    </div>
+    <ul class="feat reveal d3">
+      <li><i>✓</i> Har dars uchun yangi so'zlar to'plami</li>
+      <li><i>✓</i> Ma'no, harakat va misol gap bilan</li>
+      <li><i>✓</i> Oxirida — test bilan mustahkamlash</li>
+    </ul>
+    <div class="mini-chain reveal d4"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<!-- 5b MUFRADOT TEST -->
+<section style="padding-top:24px">
+  <div class="wrap">
+    <div class="kicker reveal">Bo'g'in oxirida</div>
+    <h2 class="reveal d1" style="margin-top:12px">Ana shunday test<br>ochiladi</h2>
+    <p class="lead reveal d2" style="margin-top:12px">So'zlarni o'rgandingizmi — tekshiramiz. Arabcha so'z chiqadi, to'g'ri ma'nosini tanlaysiz.</p>
+    <div class="phone reveal d2">
+      <div class="screen">
+        <div class="scr-top" style="background:linear-gradient(160deg,var(--c-muf),#7e3d18)"><div class="tt">Mufradot testi<small>Savol 23 / 50</small></div><div class="ar">اِخْتِبَار</div></div>
+        <div class="scr-body" style="justify-content:flex-start">
+          <div class="qbar"><span>23/50</span><div class="track"><i></i></div><span>⏱ 18:24</span></div>
+          <div class="qprompt"><div class="ar">كِتَابٌ</div><small>Bu so'zning ma'nosi?</small></div>
+          <div class="opt"><span class="k">A</span> Qalam</div>
+          <div class="opt ok"><span class="k">B</span> Kitob <span class="tick">✓</span></div>
+          <div class="opt"><span class="k">C</span> Eshik</div>
+          <div class="opt"><span class="k">D</span> Stol</div>
+        </div>
+      </div>
+    </div>
+    <div class="cards three" style="margin-top:24px">
+      <div class="card reveal d1"><span class="em">🔀</span><h3>Har safar yangicha</h3><p>Savol va javoblar aralashadi — yodlab emas, tushunib o'tasiz.</p></div>
+      <div class="card reveal d2"><span class="em">🎯</span><h3>O'tish bali</h3><p>Belgilangan foizni to'plasangiz — keyingi bo'g'in ochiladi.</p></div>
+      <div class="card reveal d3"><span class="em">🔄</span><h3>Shoshmang</h3><p>O'tmasangiz hech gap yo'q — qayta urinasiz.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 QOVAID -->
+<section class="bogin">
+  <div class="wrap">
+    <div class="disc zoom" style="background:linear-gradient(160deg,var(--c-qav),#55531f)"><div class="ar">قَوَاعِد</div><div class="ic">🧩</div></div>
+    <div class="step-no reveal">2-bo'g'in</div>
+    <h2 class="reveal d1">Qovaid</h2>
+    <p class="lead reveal d2">Grammatika — so'zlar bir-biriga qanday bog'lanib, gap bo'lishini o'rgatadi.</p>
+    <div class="phone reveal d2">
+      <div class="screen">
+        <div class="scr-top" style="background:linear-gradient(160deg,var(--c-qav),#55531f)"><div class="tt">Qovaid<small>Video dars</small></div><div class="ar">قَوَاعِد</div></div>
+        <div class="scr-body" style="justify-content:flex-start">
+          <div class="vplayer">
+            <div class="vthumb"><div class="ar">اَلْمُبْتَدَأُ وَالْخَبَر</div><div class="ring"></div><div class="play"></div></div>
+            <div class="vctrl"><small>2:14</small><div class="pb"><i></i></div><small>6:01</small></div>
+          </div>
+          <div class="vtitle"><div class="tx">Mubtado va xabar<small>Ism gap qanday tuziladi</small></div></div>
+          <div class="opt" style="margin-top:4px"><span class="k">▸</span> Videodan keyin: qisqa test</div>
+        </div>
+      </div>
+    </div>
+    <ul class="feat reveal d3">
+      <li><i>✓</i> Qoidalar sodda, harakat bilan tushuntiriladi</li>
+      <li><i>✓</i> Video dars + tushunarli misollar</li>
+      <li><i>✓</i> Tushunganingizni test bilan tekshirasiz</li>
+    </ul>
+    <div class="mini-chain reveal d4"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<!-- 7 ISTIMA -->
+<section class="bogin">
+  <div class="wrap">
+    <div class="disc zoom" style="background:linear-gradient(160deg,var(--c-ist),#1d5751)"><div class="ar">اِسْتِمَاع</div><div class="ic">🎧</div></div>
+    <div class="step-no reveal">3-bo'g'in</div>
+    <h2 class="reveal d1">Istima</h2>
+    <p class="lead reveal d2">Tinglash — arabchani quloq bilan tushunishni o'rgatadi.</p>
+    <div class="phone reveal d2">
+      <div class="screen">
+        <div class="scr-top" style="background:linear-gradient(160deg,var(--c-ist),#1d5751)"><div class="tt">Istima<small>Audio matn</small></div><div class="ar">اِسْتِمَاع</div></div>
+        <div class="scr-body" style="justify-content:flex-start">
+          <div class="audio">
+            <div class="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="pl"></div>
+            <div class="cap">مَرْحَبًا، كَيْفَ حَالُكَ؟</div>
+            <div class="capuz">Tinglang va tushuning</div>
+          </div>
+          <div class="qbar" style="margin-top:4px"><span>Savol 2/10</span><div class="track"><i style="width:20%"></i></div></div>
+          <div class="opt"><span class="k">A</span> Salomlashuv</div>
+          <div class="opt"><span class="k">B</span> Xayrlashuv</div>
+        </div>
+      </div>
+    </div>
+    <ul class="feat reveal d3">
+      <li><i>✓</i> Audio matnlarni tinglaysiz</li>
+      <li><i>✓</i> Eshitganingizni savollar bilan sinaysiz</li>
+      <li><i>✓</i> Quloq o'rganadi — talaffuz tabiiy bo'ladi</li>
+    </ul>
+    <div class="mini-chain reveal d4"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+  </div>
+</section>
+
+<!-- 8 QIROAT -->
+<section class="bogin">
+  <div class="wrap">
+    <div class="disc zoom" style="background:linear-gradient(160deg,var(--c-qir),#6e3149)"><div class="ar">قِرَاءَة</div><div class="ic">📕</div></div>
+    <div class="step-no reveal">4-bo'g'in</div>
+    <h2 class="reveal d1">Qiroat</h2>
+    <p class="lead reveal d2">O'qish — matnni o'zingiz o'qib, ma'nosini tushunasiz.</p>
+    <div class="phone reveal d2">
+      <div class="screen">
+        <div class="scr-top" style="background:linear-gradient(160deg,var(--c-qir),#6e3149)"><div class="tt">Qiroat<small>Kitob · 24-bet</small></div><div class="ar">قِرَاءَة</div></div>
+        <div class="scr-body" style="justify-content:flex-start">
+          <div class="book">
+            <div class="pg">الوحدة الأولى · ص ٢٤</div>
+            <p>ذَهَبَ <span class="hl">أَحْمَدُ</span> إِلَى الْمَدْرَسَةِ صَبَاحًا. قَرَأَ الدَّرْسَ وَكَتَبَ الْوَاجِبَ. ثُمَّ رَجَعَ إِلَى الْبَيْتِ.</p>
+          </div>
+          <div class="opt" style="margin-top:6px"><span class="k">؟</span> Ahmad qayerga bordi?</div>
+          <div class="opt ok"><span class="k">A</span> Maktabga <span class="tick">✓</span></div>
+          <div class="opt"><span class="k">B</span> Bozorga</div>
+        </div>
+      </div>
+    </div>
+    <ul class="feat reveal d3">
+      <li><i>✓</i> Kitobning aynan kerakli betini o'qiysiz</li>
+      <li><i>✓</i> Javobni o'zingiz matndan topasiz</li>
+      <li><i>✓</i> Mustaqil o'qish ko'nikmasi shakllanadi</li>
+    </ul>
+    <div class="mini-chain reveal d4"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+  </div>
+</section>
+
+<!-- 9 KITOBA -->
+<section class="bogin">
+  <div class="wrap">
+    <div class="disc zoom" style="background:linear-gradient(160deg,var(--c-kit),#393d77)"><div class="ar">كِتَابَة</div><div class="ic">✍️</div></div>
+    <div class="step-no reveal">5-bo'g'in</div>
+    <h2 class="reveal d1">Kitoba</h2>
+    <p class="lead reveal d2">Yozish — o'rganganingizni qo'lingiz bilan yozib mustahkamlaysiz.</p>
+    <div class="phone reveal d2">
+      <div class="screen">
+        <div class="scr-top" style="background:linear-gradient(160deg,var(--c-kit),#393d77)"><div class="tt">Kitoba<small>Yozma mashq</small></div><div class="ar">كِتَابَة</div></div>
+        <div class="scr-body" style="justify-content:flex-start">
+          <div class="opt" style="display:block;text-align:right"><small style="color:#a08a64;font-weight:700;display:block;margin-bottom:4px">Tarjima qiling:</small> «Ahmad kitob o'qidi»</div>
+          <div class="write">
+            <div class="lbl">Javobingiz (arabcha):</div>
+            <div class="field">قَرَأَ أَحْمَدُ كِتَابًا<span class="cur"></span></div>
+            <div class="send">Tekshirish</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="feat reveal d3">
+      <li><i>✓</i> So'z va gaplarni yozib mashq qilasiz</li>
+      <li><i>✓</i> Bilim «ko'rdim»dan «qo'llay olaman»ga o'tadi</li>
+      <li><i>✓</i> Dars to'liq yopiladi — zanjir mustahkam</li>
+    </ul>
+    <div class="mini-chain reveal d4"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+  </div>
+</section>
+
+<!-- 10 RESULT / UNLOCK -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Natija</div>
+    <h2 class="reveal d1" style="margin-top:12px">O'tdingiz —<br>keyingisi ochildi</h2>
+    <p class="lead reveal d2" style="margin-top:12px">O'tish balini to'plaganingizda zanjirning keyingi bo'g'ini avtomatik ochiladi.</p>
+    <div class="phone zoom">
+      <div class="screen">
+        <div class="result">
+          <div class="ringp"><div class="v">86%<small>natija</small></div></div>
+          <h3>Ajoyib!</h3>
+          <div class="note">O'tish bali: 70% · Siz o'tdingiz</div>
+          <div class="unlock">🔓 Keyingi bo'g'in ochildi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 MUHODASA -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Zanjirdan tashqari</div>
+    <div class="ar reveal d1" style="font-family:'Amiri',serif;font-size:clamp(34px,9vw,56px);color:var(--c-muh);margin:22px 0 10px">مُحَادَثَة</div>
+    <h2 class="reveal d1">Muhodasa — jonli suhbat</h2>
+    <p class="lead reveal d2" style="margin-top:14px">Bu bo'g'in zanjirda emas. Ustoz belgilagan kunlarda, guruhda <b>jonli</b> o'tiladi — o'rganganingizni og'zaki gapirib mashq qilasiz.</p>
+    <div class="cards three">
+      <div class="card reveal d1"><span class="em">👥</span><h3>Guruhda</h3><p>Boshqalar bilan birga, jonli muloqotda.</p></div>
+      <div class="card reveal d2"><span class="em">🗣️</span><h3>Og'zaki</h3><p>Bilimni gapirishga aylantirasiz.</p></div>
+      <div class="card reveal d3"><span class="em">📅</span><h3>Belgilangan kun</h3><p>Ustoz tayinlagan vaqtda o'tkaziladi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 FINAL EXAM + CERT -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Darajaning yakuni</div>
+    <h2 class="reveal d1" style="margin-top:12px">Yakuniy imtihon<br>va sertifikat</h2>
+    <p class="lead reveal d2" style="margin-top:12px">Daraja darslarini tugatgach, jamlangan yakuniy imtihon topshirasiz. Yuqori ball — <b>sertifikat</b> va keyingi daraja.</p>
+    <div class="phone zoom">
+      <div class="screen">
+        <div class="scr-top" style="background:linear-gradient(160deg,var(--gold-d),var(--brown))"><div class="tt">Yakuniy imtihon<small>A1 daraja · o'tildi</small></div><div class="ar">شَهَادَة</div></div>
+        <div class="scr-body" style="justify-content:center;background:radial-gradient(120% 70% at 50% 0%,#fbf4e4,var(--paper3))">
+          <div class="cert">
+            <div class="ribbon">🏅</div>
+            <div class="ar">شَهَادَةُ إِتْمَام</div>
+            <div class="nm">Bayyina akademiyasi</div>
+            <div class="lv">A1 daraja · muvaffaqiyatli yakunlandi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 LEVELS -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Katta zanjir</div>
+    <h2 class="reveal d1" style="margin-top:12px">Darajadan darajaga</h2>
+    <p class="note reveal d2" style="margin-top:10px">Har daraja — kichik zanjir. Ular birlashib, sizni yuqoriga olib chiqadi.</p>
+    <div class="levels" id="levels">
+      <div class="lvl"><div class="bar" data-h="80">A0</div><small>Boshlang'ich</small></div>
+      <div class="lvl"><div class="bar" data-h="116">A1</div><small>Asos</small></div>
+      <div class="lvl"><div class="bar" data-h="152">A2</div><small>O'sish</small></div>
+      <div class="lvl"><div class="bar" data-h="188">B1</div><small>Mustaqil</small></div>
+      <div class="lvl"><div class="bar" data-h="224">B2+</div><small>Erkin</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 TELEGRAM BOT -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Qulaylik</div>
+    <h2 class="reveal d1" style="margin-top:12px">Hammasi<br>telefoningizda</h2>
+    <p class="lead reveal d2" style="margin-top:12px">Bayyina Telegram bot orqali ishlaydi. Alohida ilova shart emas — darslar, testlar, kitob va natijalar bir joyda.</p>
+    <div class="phone reveal d2">
+      <div class="screen">
+        <div class="scr-top" style="background:linear-gradient(160deg,#2f7d73,#1d5751)"><div class="tt">Bayyina bot<small>online</small></div><div class="ar">روبوت</div></div>
+        <div class="chat">
+          <div class="bub bot">Assalomu alaykum! 1-dars Mufradot tayyor 📖</div>
+          <div class="bub bot">Yangi 12 so'zni o'rganib, testga tayyor bo'ling.</div>
+          <div class="bub me">Tayyorman ✅</div>
+          <div class="bub bot">Zo'r! Mana testingiz 👇<br><span class="ar">بِالتَّوْفِيق</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cards three" style="margin-top:24px">
+      <div class="card reveal d1"><span class="em">📱</span><h3>Har joyda</h3><p>Uyda, yo'lda — istalgan vaqtda davom etasiz.</p></div>
+      <div class="card reveal d2"><span class="em">🧭</span><h3>Yo'l aniq</h3><p>Bot keyingi qadamni o'zi ko'rsatib boradi.</p></div>
+      <div class="card reveal d3"><span class="em">💾</span><h3>Yo'qolmaydi</h3><p>Qayerda to'xtaganingiz saqlanadi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 WHY IT WORKS -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">Eng muhimi</div>
+    <h2 class="reveal d1" style="margin-top:12px">Nega zanjir<br>ishlaydi?</h2>
+    <p class="lead reveal d2" style="margin-top:16px">Chunki bir bo'g'in mustahkam bo'lmaguncha keyingisi ochilmaydi. Demak bilimda <b>bo'shliq qolmaydi</b> — har bir qadam oldingisiga tayanadi.</p>
+    <div class="zoom" style="font-size:46px;margin-top:22px;letter-spacing:8px">⛓️⛓️⛓️</div>
+  </div>
+</section>
+
+<!-- 16 CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <div class="qmark reveal">“</div>
+    <h2 class="reveal d1" style="max-width:16ch;margin:0 auto">Bilim — bu zanjir.<br>Har bo'g'in muhim.</h2>
+    <div class="divider reveal d2"></div>
+    <p class="lead reveal d2">Bo'g'inma-bo'g'in, mustahkam — Bayyina bilan arab tilini boshlang.</p>
+    <div class="ar reveal d3" style="font-family:'Amiri',serif;color:var(--gold);font-size:clamp(26px,7vw,40px);margin-top:22px">بِالتَّوْفِيق</div>
+    <div class="brandline reveal d3" style="margin-top:12px">Bayyina ta'lim tizimi</div>
+  </div>
+</section>
+
+<footer>Bayyina akademiyasi · Arab tili kursi · «Zanjir» uslubi</footer>
+
+<script>
+// scroll progress
+var bar=document.getElementById('bar'),pct=document.getElementById('pct');
+function onScroll(){
+  var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop;
+  var max=(h.scrollHeight-h.clientHeight)||1;var p=Math.min(100,Math.max(0,sc/max*100));
+  bar.style.width=p+'%';pct.textContent=Math.round(p)+'%';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// reveal observer
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); } });
+},{threshold:0.18,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal,.zoom').forEach(function(el){io.observe(el);});
+
+// chain fill
+var chain=document.getElementById('chain'),fill=document.getElementById('chainfill');
+var io2=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){ var inner=chain.clientHeight-36; fill.style.height=inner+'px'; io2.disconnect(); } });
+},{threshold:0.35});
+if(chain) io2.observe(chain);
+
+// levels grow
+var lvls=document.querySelectorAll('#levels .lvl');
+var io3=new IntersectionObserver(function(es){
+  es.forEach(function(e){ if(e.isIntersecting){
+    lvls.forEach(function(l,i){ var b=l.querySelector('.bar');
+      setTimeout(function(){ l.classList.add('in'); b.style.height=b.dataset.h+'px'; }, i*120);
+    }); io3.disconnect();
+  }});
+},{threshold:0.4});
+if(lvls.length) io3.observe(document.getElementById('levels'));
+</script>
+</body>
+</html>
